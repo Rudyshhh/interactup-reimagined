@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-IN" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events timeline | InteractUp Reimagined</title>
+<meta name="description" content="InteractUp events, deadlines and recurring sessions on one timeline, with countdowns and calendar files.">
+<meta name="theme-color" content="#0b0a1a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Events timeline | InteractUp Reimagined">
+<meta property="og:description" content="InteractUp events, deadlines and recurring sessions on one timeline, with countdowns and calendar files.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='lg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a78bfa'/><stop offset='.55' stop-color='%237c3aed'/><stop offset='1' stop-color='%23db2777'/></linearGradient></defs><rect width='40' height='40' rx='12' fill='url(%23lg)'/><path d='M12.5 23.5 20 15l7.5 8.5' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='20' cy='29' r='2.3' fill='%23fde68a'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem("iu:theme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t))}catch(e){}</script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/events.js" defer></script>
+</head>
+<body data-page="events">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="InteractUp Reimagined, home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M12.5 23.5 20 15l7.5 8.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="29" r="2.3" fill="#fde68a"/></svg><span>INTERACT<b>UP</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="programmes.html">Programmes</a><a href="opportunities.html">Opportunities</a><a href="events.html" aria-current="page">Events</a><a href="partners.html">Partner</a></nav>
+    <div class="header-tools">
+      <button class="search-btn" type="button" data-palette-open aria-label="Search the site (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn--sm header-cta" href="join.html">Join free</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile"><a href="index.html">Home<span>The orbit, your path, warm-up and quiz</span></a><a href="programmes.html">Programmes<span>All 13 ecosystems</span></a><a href="opportunities.html">Opportunities<span>Filter, save and apply</span></a><a href="events.html">Events<span>Timeline and deadlines</span></a><a href="partners.html">Partner<span>For colleges and companies</span></a><a href="join.html">Join or volunteer<span>Your starter plan in 4 steps</span></a><a class="btn" href="join.html" style="font-size:1rem;border:0">Join free <span class="arrow" aria-hidden="true">→</span></a></nav>
+<main id="main" tabindex="-1">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Events & deadlines</p>
+    <h1>One timeline. <span class="grad-text">Nothing missed.</span></h1>
+    <p class="lede">Dated events, recurring sessions and milestones in one place, with a live “now” marker, countdowns and calendar files you can add in one tap. Dashed markers are dates InteractUp has not announced yet.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:8px">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Show" id="ev-filters">
+        <button class="filter" type="button" data-k="all" aria-pressed="true">Everything</button>
+        <button class="filter" type="button" data-k="upcoming" aria-pressed="false">Upcoming & TBA</button>
+        <button class="filter" type="button" data-k="recurring" aria-pressed="false">Recurring</button>
+        <button class="filter" type="button" data-k="past" aria-pressed="false">Past</button>
+      </div>
+      <span class="result-count" id="ev-count" aria-live="polite"></span>
+    </div>
+    <ol class="timeline" id="timeline" style="list-style:none;padding:0;margin-top:20px"></ol>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="ph-box">
+      <span class="ph">Placeholder</span>
+      <h2 style="font-size:1.5rem;margin-top:12px">Event gallery</h2>
+      <p style="margin:0">InteractUp's own photos and reels of masterclasses, mock presses, debate battles and city meetups would load here, lazily and in modern formats, once supplied with consent. This concept deliberately ships without copied photos.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M12.5 23.5 20 15l7.5 8.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="29" r="2.3" fill="#fde68a"/></svg><span>INTERACT<b>UP</b></span></a>
+        <p class="muted" style="margin-top:14px;max-width:36ch">A free national community for public speaking, debate, leadership, live projects and startups. You don't have to be great to start, but you have to start to be great.</p>
+      </div>
+      <div><h3>Explore</h3><ul>
+        <li><a href="programmes.html">Programmes</a></li><li><a href="opportunities.html">Opportunities</a></li>
+        <li><a href="events.html">Events</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="join.html">Join or volunteer</a></li></ul></div>
+      <div><h3>Official channels</h3><ul>
+        <li><a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer">WhatsApp community ↗</a></li>
+        <li><a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer">Partnerships: +91 83838 48516 ↗</a></li>
+        <li><a href="https://www.linkedin.com/company/interactup" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+        <li><a href="https://www.instagram.com/interactup" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li></ul></div>
+      <div><h3>Contact</h3><ul>
+        <li><span class="ph">Placeholder</span> <span class="muted">Official email</span></li>
+        <li><span class="ph">Placeholder</span> <span class="muted">Registered office address</span></li>
+        <li><a href="https://www.interactup.in" target="_blank" rel="noopener noreferrer">Current site: interactup.in ↗</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <span>Unofficial concept redesign for the InteractUp Nexus National Hackathon 2026 by Rudraksh Mehta, built with Claude Code (an AI assistant). Content is drawn from InteractUp's public website; dashed <span class="ph">Placeholder</span> tags mark details InteractUp has not published.</span>
+      <span>No trackers. No cookies. No data leaves your browser.</span>
+    </div>
+  </div>
+</footer>
+<dialog id="palette" class="palette" aria-label="Search the site">
+  <div class="dialog-body">
+    <div class="palette-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr-only" for="palette-q">Search programmes, opportunities, events and pages</label>
+      <input id="palette-q" type="search" placeholder="Search programmes, opportunities, events…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list"></div>
+    <ul id="palette-list" class="palette-list" role="listbox" aria-label="Results"></ul>
+    <div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>
+</body>
+</html>
